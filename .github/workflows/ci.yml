@@ -193,6 +193,7 @@ jobs:
       - name: Trivy filesystem scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.77.0
           scan-type: fs
           scan-ref: .
           scanners: vuln,secret,misconfig
@@ -201,6 +202,14 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+
+      - name: Upload Trivy filesystem report artifact
+        if: always() && hashFiles('trivy-fs.sarif') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-fs-report
+          path: trivy-fs.sarif
+          if-no-files-found: warn
 
       - name: Upload Trivy SARIF
         if: always() && hashFiles('trivy-fs.sarif') != ''
@@ -236,12 +245,21 @@ jobs:
       - name: Trivy config scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.77.0
           scan-type: config
           scan-ref: .
           format: sarif
           output: trivy-config.sarif
           severity: HIGH,CRITICAL
           exit-code: "1"
+
+      - name: Upload Trivy config report artifact
+        if: always() && hashFiles('trivy-config.sarif') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-config-report
+          path: trivy-config.sarif
+          if-no-files-found: warn
 
       - name: Upload Trivy config SARIF
         if: always() && hashFiles('trivy-config.sarif') != ''
@@ -278,12 +296,21 @@ jobs:
       - name: Trivy image scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: v0.77.0
           image-ref: app-${{ matrix.image }}:ci
           format: sarif
           output: trivy-${{ matrix.image }}.sarif
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+
+      - name: Upload Trivy image report artifact
+        if: always() && hashFiles(format('trivy-{0}.sarif', matrix.image)) != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-${{ matrix.image }}-report
+          path: trivy-${{ matrix.image }}.sarif
+          if-no-files-found: warn
 
       - name: Upload Trivy image SARIF
         if: always() && hashFiles(format('trivy-{0}.sarif', matrix.image)) != ''
