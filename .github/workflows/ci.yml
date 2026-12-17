@@ -77,8 +77,7 @@ jobs:
       - name: Ruff lint
         run: ruff check backend
 
-      - name: Ruff format check (non-blocking)
-        continue-on-error: true
+      - name: Ruff format check
         run: ruff format --check backend
 
       - name: Bandit SAST
