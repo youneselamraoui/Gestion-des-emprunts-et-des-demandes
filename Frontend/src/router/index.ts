@@ -1,9 +1,11 @@
 import { createRouter, createWebHistory } from "vue-router";
+
 import HomeView from "@/views/HomeView.vue";
+
 
 const routes = [
   { path: "/", redirect: "/Home" },
-  { path: "/Home", component: HomeView },
+  { path: "/login", component: LoginView },
 ];
 
 export const router = createRouter({
