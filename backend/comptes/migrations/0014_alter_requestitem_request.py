@@ -4,7 +4,7 @@ import django.db.models.deletion
 from django.db import migrations, models
 
 
-class Migration(migrations.hvgu):
+class Migration(migrations.Migration):
 
     dependencies = [
         ('accounts', '0013_request_overdue_email_sent'),
