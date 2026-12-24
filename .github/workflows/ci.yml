@@ -38,6 +38,8 @@ jobs:
             -v "${{ github.workspace }}:/repo" \
             ghcr.io/gitleaks/gitleaks:latest detect \
             --source=/repo \
+            --verbose \
+            --redact \
             --report-format=sarif \
             --report-path=/repo/gitleaks.sarif \
             --exit-code=1
