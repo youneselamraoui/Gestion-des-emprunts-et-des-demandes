@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class ComptesConfig(AppConfig):
-    name = "comptes"
+class AccountsConfig(AppConfig):
+    name = 'accounts'
