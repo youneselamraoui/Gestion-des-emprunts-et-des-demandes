@@ -1,6 +1,7 @@
 # Create your models here.
 from django.db import models
 
+
 class Admin(models.Model):
     keycloak_id = models.CharField(max_length=100, unique=True)
     username = models.CharField(max_length=100, unique=True)

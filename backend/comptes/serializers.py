@@ -1,5 +1,7 @@
 from rest_framework import serializers
-from .models import Request , RequestItem , Equipment
+
+from .models import Equipment, Request, RequestItem
+
 
 class LoginSerializer(serializers.Serializer):
     email_or_username = serializers.CharField()
@@ -215,6 +217,7 @@ class EquipmentSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 from rest_framework import serializers
+
 from .models import Category
 
 

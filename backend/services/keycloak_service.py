@@ -1,7 +1,8 @@
-import requests
 import jwt
-from jwt import PyJWKClient
+import requests
 from django.conf import settings
+from jwt import PyJWKClient
+
 
 class KeycloakService:
     @staticmethod

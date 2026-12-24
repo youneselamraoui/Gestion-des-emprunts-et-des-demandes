@@ -1,11 +1,20 @@
-from django.shortcuts import render
+from django.contrib.auth import authenticate
+from rest_framework import status, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .serializers import LoginSerializer,ProfileUpdateSerializer,UpdatePassword,CreateNewAdmin,RequestSerializer,EquipmentSerializer,CategorySerializer
-from rest_framework import status , viewsets
-from django.contrib.auth import authenticate
-from .models import Admin , Request , RequestItem ,Equipment,Category
 from services.keycloak_service import KeycloakService
+
+from .models import Admin, Category, Equipment, Request, RequestItem
+from .serializers import (
+    CategorySerializer,
+    CreateNewAdmin,
+    EquipmentSerializer,
+    LoginSerializer,
+    ProfileUpdateSerializer,
+    RequestSerializer,
+    UpdatePassword,
+)
+
 
 class LoginView(APIView) :
     def post(self , request) :

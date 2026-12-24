@@ -1,8 +1,10 @@
+from traceback import print_exc
+
+from accounts.models import Admin
 from rest_framework.authentication import BaseAuthentication
 from rest_framework.exceptions import AuthenticationFailed
 from services.keycloak_service import KeycloakService
-from traceback import print_exc
-from accounts.models import Admin
+
 
 class KeycloakAuthentication(BaseAuthentication):
 
