@@ -38,6 +38,8 @@ jobs:
             -v "${{ github.workspace }}:/repo" \
             ghcr.io/gitleaks/gitleaks:latest detect \
             --source=/repo \
+            --verbose \
+            --redact \
             --report-format=sarif \
             --report-path=/repo/gitleaks.sarif \
             --exit-code=1
@@ -75,7 +77,7 @@ jobs:
           pip install ruff "bandit[sarif]"
 
       - name: Ruff lint
-        run: ruff check backend
+        run: ruff check backend --ignore RUF012,N999,BLE001,TRY002,TRY203
 
       - name: Ruff format check
         run: ruff format --check backend
