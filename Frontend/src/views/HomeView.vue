@@ -1,8 +1,8 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import Sidebar from "../components/layout/Sidebar.vue";
 import Header from "@/components/layout/Header.vue";
 import request from "@/components/requests/request.vue";
-import { get_requests, delete_request_item } from "../services/request.service";
+import { get_requests, delete_request_item, delete_request } from "../services/request.service";
 import { ref, onMounted, computed } from "vue";
 import { useRouter } from "vue-router";
 
@@ -22,6 +22,7 @@ interface RequestItem {
 }
 
 interface Request {
+  based_on_stock: boolean;
   id: number;
   request_id: string;
   issue_date: string | null;
@@ -120,6 +121,17 @@ const deleteItem = async (item: RequestItem) => {
   } catch (error) {
     console.error("Error deleting item:", error);
     alert("Failed to delete item.");
+  }
+};
+const deleteRequest = async (id: number) => {
+  if (!confirm("Voulez-vous vraiment supprimer cette demande ?")) return;
+
+  try {
+    await delete_request(id);
+    await loadRequests();
+  } catch (error) {
+    console.error("Error deleting request:", error);
+    alert("Failed to delete request.");
   }
 };
 </script>
@@ -306,7 +318,7 @@ const deleteItem = async (item: RequestItem) => {
                         Edit
                       </button>
 
-                      <button @click="deleteItem(item)" class="deleted-btn">
+                      <button @click="deleteRequest(request.id)" class="delete-btn">
                         Delete
                       </button>
                     </div>
@@ -330,7 +342,7 @@ const deleteItem = async (item: RequestItem) => {
     >
       <div class="modal">
         <request
-          :editRequest="editingRequest"
+          :editRequest="editingRequest ?? undefined"
           @created="
             activeTab = '';
             selectedRequest = null;

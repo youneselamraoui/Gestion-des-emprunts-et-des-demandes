@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import Sidebar from "../components/layout/Sidebar.vue";
 import Header from "@/components/layout/Header.vue";
 import request from "@/components/requests/request.vue";
@@ -46,6 +46,7 @@ interface RequestItem {
 }
 
 interface Request {
+  based_on_stock: boolean;
   id: number;
   request_id: string;
   issue_date: string | null;
@@ -348,11 +349,11 @@ const deleteItem = async (item: RequestItem) => {
       @click.self="activeTab = ''"
     >
       <div class="modal">
-        <<request
-          :editRequest="editingRequest"
+        <request
+          :editRequest="editingRequest ?? undefined"
           @created="
             activeTab = '';
-            selectedRequest = undefined;
+            selectedRequest = null;
             loadRequests();
           "
         />
