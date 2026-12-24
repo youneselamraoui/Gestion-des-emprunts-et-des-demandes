@@ -329,7 +329,7 @@ const deleteItem = async (item: RequestItem) => {
       @click.self="activeTab = ''"
     >
       <div class="modal">
-        <<request
+        <request
           :editRequest="editingRequest"
           @created="
             activeTab = '';
