@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-5dz)pzn=1!@=xn6e_muibpg2(6nouxm4f0=p#r($qc*if%t3di'
-
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -143,7 +145,7 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 KEYCLOAK_CLIENT_SECRET = "mhRSy4loQf0Z2fNHDUFNh33xGavmCHHG"
-
+KEYCLOAK_CLIENT_SECRET = os.environ["KEYCLOAK_CLIENT_SECRET"]
 
 
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
