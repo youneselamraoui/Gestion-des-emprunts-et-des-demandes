@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0012_alter_equipment_quantity'),
+        ("accounts", "0012_alter_equipment_quantity"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='request',
-            name='overdue_email_sent',
+            model_name="request",
+            name="overdue_email_sent",
             field=models.BooleanField(default=False),
         ),
     ]

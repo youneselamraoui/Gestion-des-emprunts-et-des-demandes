@@ -19,12 +19,9 @@ class Command(BaseCommand):
         count = 0
 
         for request in overdue_requests:
-
             # Vérifier qu'il existe au moins un item
             # qui n'a pas encore été retourné
-            has_unreturned_item = request.items.exclude(
-                status="Returned"
-            ).exists()
+            has_unreturned_item = request.items.exclude(status="Returned").exists()
 
             if not has_unreturned_item:
                 continue
@@ -32,14 +29,11 @@ class Command(BaseCommand):
             # Vérifier qu'un email existe
             if not request.employee_email:
                 self.stdout.write(
-                    self.style.WARNING(
-                        f"No email for request {request.request_id}"
-                    )
+                    self.style.WARNING(f"No email for request {request.request_id}")
                 )
                 continue
 
             try:
-
                 send_overdue_email(request)
 
                 request.overdue_email_sent = True
@@ -55,16 +49,10 @@ class Command(BaseCommand):
                 )
 
             except Exception as error:
-
                 self.stdout.write(
                     self.style.ERROR(
-                        f"Failed to send email for "
-                        f"{request.request_id}: {error}"
+                        f"Failed to send email for {request.request_id}: {error}"
                     )
                 )
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                f"{count} overdue email(s) sent."
-            )
-        )
+        self.stdout.write(self.style.SUCCESS(f"{count} overdue email(s) sent."))

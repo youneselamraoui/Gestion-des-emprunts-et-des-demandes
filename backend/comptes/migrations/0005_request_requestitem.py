@@ -5,40 +5,61 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0004_admin_first_name_admin_last_name'),
+        ("accounts", "0004_admin_first_name_admin_last_name"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Request',
+            name="Request",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('request_id', models.CharField(max_length=50, unique=True)),
-                ('issue_date', models.DateField()),
-                ('return_date', models.DateField()),
-                ('employee_id', models.CharField(max_length=100)),
-                ('employee_name', models.CharField(max_length=150)),
-                ('employee_email', models.EmailField(max_length=254)),
-                ('department', models.CharField(max_length=100)),
-                ('reason', models.TextField()),
-                ('remarks', models.TextField(blank=True)),
-                ('date_issued', models.DateField()),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("request_id", models.CharField(max_length=50, unique=True)),
+                ("issue_date", models.DateField()),
+                ("return_date", models.DateField()),
+                ("employee_id", models.CharField(max_length=100)),
+                ("employee_name", models.CharField(max_length=150)),
+                ("employee_email", models.EmailField(max_length=254)),
+                ("department", models.CharField(max_length=100)),
+                ("reason", models.TextField()),
+                ("remarks", models.TextField(blank=True)),
+                ("date_issued", models.DateField()),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
             ],
         ),
         migrations.CreateModel(
-            name='RequestItem',
+            name="RequestItem",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('status', models.CharField(default='Pending', max_length=50)),
-                ('accessory_req', models.CharField(max_length=150)),
-                ('brand_model', models.CharField(max_length=150)),
-                ('serial_Number', models.CharField(max_length=150)),
-                ('quantity', models.PositiveIntegerField()),
-                ('request', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='accounts.request')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("status", models.CharField(default="Pending", max_length=50)),
+                ("accessory_req", models.CharField(max_length=150)),
+                ("brand_model", models.CharField(max_length=150)),
+                ("serial_Number", models.CharField(max_length=150)),
+                ("quantity", models.PositiveIntegerField()),
+                (
+                    "request",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="accounts.request",
+                    ),
+                ),
             ],
         ),
     ]

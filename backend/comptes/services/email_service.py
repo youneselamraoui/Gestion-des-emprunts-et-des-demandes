@@ -22,7 +22,7 @@ def send_overdue_email(request):
     subject = f"Overdue Equipment - {request.request_id}"
 
     message = f"""
-Hello {request.employee_name or 'Employee'},
+Hello {request.employee_name or "Employee"},
 
 Your equipment request {request.request_id} is overdue.
 

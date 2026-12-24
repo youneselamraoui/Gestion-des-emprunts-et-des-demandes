@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0009_category'),
+        ("accounts", "0009_category"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='request',
-            name='based_on_stock',
+            model_name="request",
+            name="based_on_stock",
             field=models.BooleanField(default=False),
         ),
     ]

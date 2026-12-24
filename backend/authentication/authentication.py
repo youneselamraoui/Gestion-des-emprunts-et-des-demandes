@@ -7,7 +7,6 @@ from services.keycloak_service import KeycloakService
 
 
 class KeycloakAuthentication(BaseAuthentication):
-
     def authenticate(self, request):
 
         auth_header = request.headers.get("Authorization")
@@ -21,28 +20,27 @@ class KeycloakAuthentication(BaseAuthentication):
         token = auth_header.split(" ")[1]
 
         try:
-           
             payload = KeycloakService.verify_token(token)
 
-            user, created = Admin.objects.get_or_create(
+            user, _created = Admin.objects.get_or_create(
                 keycloak_id=payload["sub"],
                 defaults={
                     "username": payload["preferred_username"],
                 },
             )
-            
+
             changed = False
-            
+
             username = payload["preferred_username"]
             if user.username != username:
                 user.username = username
                 changed = True
-            
+
             email = payload.get("email", "")
             if user.email != email:
                 user.email = email
                 changed = True
-            
+
             first_name = payload.get("given_name", "")
             if user.first_name != first_name:
                 user.first_name = first_name
@@ -58,12 +56,12 @@ class KeycloakAuthentication(BaseAuthentication):
             if user.roles != roles:
                 user.roles = roles
                 changed = True
-            
+
             if changed:
                 user.save()
-            
+
             return (user, None)
-            
+
         except Exception as e:
             print("========== JWT ERROR ==========")
             print(type(e).__name__)

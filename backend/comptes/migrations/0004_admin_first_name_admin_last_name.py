@@ -4,20 +4,19 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0003_admin_roles'),
+        ("accounts", "0003_admin_roles"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='admin',
-            name='first_name',
-            field=models.CharField(default='', max_length=100),
+            model_name="admin",
+            name="first_name",
+            field=models.CharField(default="", max_length=100),
         ),
         migrations.AddField(
-            model_name='admin',
-            name='last_name',
-            field=models.CharField(default='', max_length=100),
+            model_name="admin",
+            name="last_name",
+            field=models.CharField(default="", max_length=100),
         ),
     ]

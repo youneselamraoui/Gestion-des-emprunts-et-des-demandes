@@ -7,7 +7,7 @@ from jwt import PyJWKClient
 class KeycloakService:
     @staticmethod
     def get_openid_configuration():
-        url =(
+        url = (
             f"{settings.KEYCLOAK_SERVER_URL}"
             f"/realms/{settings.KEYCLOAK_REALM}"
             f"/.well-known/openid-configuration"
@@ -28,7 +28,7 @@ class KeycloakService:
 
     @staticmethod
     def verify_token(token):
-        config=KeycloakService.get_openid_configuration()
+        config = KeycloakService.get_openid_configuration()
         jwks_client = PyJWKClient(config["jwks_uri"])
         signing_key = jwks_client.get_signing_key_from_jwt(token)
 
@@ -36,7 +36,7 @@ class KeycloakService:
             token,
             signing_key.key,
             algorithms=["RS256"],
-            audience = settings.KEYCLOAK_CLIENT_ID,
+            audience=settings.KEYCLOAK_CLIENT_ID,
             issuer=settings.KEYCLOAK_ISSUER,
         )
 
@@ -44,7 +44,7 @@ class KeycloakService:
 
     @staticmethod
     def get_admin_token():
-        url =(
+        url = (
             f"{settings.KEYCLOAK_SERVER_URL}"
             f"/realms/{settings.KEYCLOAK_REALM}/protocol/openid-connect/token"
         )
@@ -61,23 +61,22 @@ class KeycloakService:
         return response.json()["access_token"]
 
     @staticmethod
-    def update_user(keycloak_id, first_name,last_name, email):
+    def update_user(keycloak_id, first_name, last_name, email):
         admin_token = KeycloakService.get_admin_token()
         url = (
-
             f"{settings.KEYCLOAK_SERVER_URL}"
             f"/admin/realms/{settings.KEYCLOAK_REALM}"
             f"/users/{keycloak_id}"
-            )
+        )
         headers = {
             "Authorization": f"Bearer {admin_token}",
             "Content-Type": "application/json",
-            }
+        }
         data = {
             "firstName": first_name,
             "lastName": last_name,
             "email": email,
-            "enabled": True
+            "enabled": True,
         }
         response = requests.put(
             url,
@@ -85,17 +84,18 @@ class KeycloakService:
             json=data,
         )
         response.raise_for_status()
+
     @staticmethod
-    def change_password(keycloak_id,new_password):
+    def change_password(keycloak_id, new_password):
         admin_token = KeycloakService.get_admin_token()
-        url=(
+        url = (
             f"{settings.KEYCLOAK_SERVER_URL}"
             f"/admin/realms/{settings.KEYCLOAK_REALM}"
             f"/users/{keycloak_id}/reset-password"
         )
         headers = {
-            "authorization":f"Bearer {admin_token}",
-            "content-Type":"application/json",
+            "authorization": f"Bearer {admin_token}",
+            "content-Type": "application/json",
         }
         data = {
             "type": "password",
@@ -112,36 +112,35 @@ class KeycloakService:
 
     @staticmethod
     def verifyCurrentPassword(username, password):
-        url=(
+        url = (
             f"{settings.KEYCLOAK_SERVER_URL}"
             f"/realms/{settings.KEYCLOAK_REALM}"
             f"/protocol/openid-connect/token"
         )
-        data={
-            "client_id" :settings.KEYCLOAK_CLIENT_ID,
-            "client_secret":settings.KEYCLOAK_CLIENT_SECRET,
-            "grant_type":"password",
-            "username":username,
-            "password":password,
+        data = {
+            "client_id": settings.KEYCLOAK_CLIENT_ID,
+            "client_secret": settings.KEYCLOAK_CLIENT_SECRET,
+            "grant_type": "password",
+            "username": username,
+            "password": password,
         }
-        response = requests.post(url,data=data)
+        response = requests.post(url, data=data)
         print(response.status_code)
         print(response.text)
-        return response.status_code ==200
+        return response.status_code == 200
 
     @staticmethod
-    def create_user(username,first_name,
-                      last_name,email,password):
+    def create_user(username, first_name, last_name, email, password):
         admin_token = KeycloakService.get_admin_token()
-        url =(
+        url = (
             f"{settings.KEYCLOAK_SERVER_URL}"
             f"/admin/realms/{settings.KEYCLOAK_REALM}"
             f"/users"
-            )
+        )
         headers = {
             "Authorization": f"Bearer {admin_token}",
             "Content-Type": "application/json",
-            }
+        }
         data = {
             "username": username,
             "firstName": first_name,
@@ -149,12 +148,8 @@ class KeycloakService:
             "email": email,
             "enabled": True,
             "credentials": [
-                {
-                    "type": "password",
-                    "value": password,
-                    "temporary": False
-                }
-            ]
+                {"type": "password", "value": password, "temporary": False}
+            ],
         }
 
         response = requests.post(

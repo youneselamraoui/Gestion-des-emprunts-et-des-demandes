@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0011_alter_requestitem_quantity'),
+        ("accounts", "0011_alter_requestitem_quantity"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='equipment',
-            name='quantity',
+            model_name="equipment",
+            name="quantity",
             field=models.IntegerField(default=1),
         ),
     ]

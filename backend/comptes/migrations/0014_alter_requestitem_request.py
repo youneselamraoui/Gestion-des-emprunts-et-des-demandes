@@ -5,15 +5,18 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('accounts', '0013_request_overdue_email_sent'),
+        ("accounts", "0013_request_overdue_email_sent"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='requestitem',
-            name='request',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='items', to='accounts.request'),
+            model_name="requestitem",
+            name="request",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="items",
+                to="accounts.request",
+            ),
         ),
     ]
