@@ -3,7 +3,7 @@
     <div class="content">
       <form class="login-card">
         <div class="card-header">
-          <img src="@/assets/logo.jpg" alt="Yazaki Logo" class="logo" />
+          <img src="@/assets/logo.jpg" alt="logo Logo" class="logo" />
           <h1>Welcom Back</h1>
         </div>
         <div>
@@ -33,7 +33,7 @@
   width: 100%;
   height: 100vh;
 
-  background-image: url("@/assets/yazaki.png");
+  background-image: url("@/assets/logo.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
