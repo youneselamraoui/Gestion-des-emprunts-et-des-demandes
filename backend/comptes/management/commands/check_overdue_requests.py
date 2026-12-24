@@ -1,8 +1,7 @@
-from django.core.management.base import BaseCommand
-from django.utils import timezone
-
 from accounts.models import Request
 from accounts.services.email_service import send_overdue_email
+from django.core.management.base import BaseCommand
+from django.utils import timezone
 
 
 class Command(BaseCommand):
